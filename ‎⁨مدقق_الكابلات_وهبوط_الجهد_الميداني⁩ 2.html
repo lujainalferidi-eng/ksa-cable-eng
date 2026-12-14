@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مدقق الكابلات وهبوط الجهد الميداني | SBC 401 & IEC</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SAUDI VISION 2030 / SBC 401 THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-page: #071318;
+      --bg-surface: #0c1f1c;
+      --bg-card: #102623;
+      --bg-well: #081715;
+      --bg-pill: #15312d;
+      --text-primary: #f4f7f6;
+      --text-secondary: #9bb3ae;
+      --text-muted: #6f8a85;
+      --border-subtle: rgba(16, 185, 129, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.35);
+      --saudi-green: #006c35;
+      --saudi-emerald: #10b981;
+      --saudi-emerald-glow: rgba(16, 185, 129, 0.24);
+      --saudi-gold: #d4af37;
+      --saudi-gold-soft: rgba(212, 175, 55, 0.14);
+      --status-ok: #10b981;
+      --status-ok-bg: rgba(16, 185, 129, 0.12);
+      --status-warn: #f59e0b;
+      --status-warn-bg: rgba(245, 158, 11, 0.14);
+      --status-bad: #ef4444;
+      --status-bad-bg: rgba(239, 68, 68, 0.14);
+      --header-bg: linear-gradient(135deg, #032214 0%, #063d23 55%, #091d22 100%);
+      --shadow-card: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f6f8f7;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-well: #f0f4f2;
+      --bg-pill: #e5ece8;
+      --text-primary: #0d1f1a;
+      --text-secondary: #435c55;
+      --text-muted: #6b827b;
+      --border-subtle: rgba(0, 108, 53, 0.15);
+      --border-strong: rgba(180, 138, 30, 0.35);
+      --saudi-green: #006c35;
+      --saudi-emerald: #059669;
+      --saudi-emerald-glow: rgba(0, 108, 53, 0.15);
+      --saudi-gold: #9e7610;
+      --saudi-gold-soft: rgba(180, 138, 30, 0.12);
+      --status-ok: #047857;
+      --status-ok-bg: rgba(16, 185, 129, 0.12);
+      --status-warn: #b45309;
+      --status-warn-bg: rgba(245, 158, 11, 0.14);
+      --status-bad: #b91c1c;
+      --status-bad-bg: rgba(239, 68, 68, 0.12);
+      --header-bg: linear-gradient(135deg, #004d26 0%, #006c35 60%, #093b23 100%);
+      --shadow-card: 0 10px 28px -8px rgba(0, 56, 28, 0.10);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY (SELF-CONTAINED SYSTEM FONTS)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", "IBM Plex Sans Arabic", "Cairo", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 48px;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       3. SAUDI ENGINEERING HEADER
+       ========================================================================== */
+    .app-header {
+      background: var(--header-bg);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      padding: 18px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emblem-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(3, 28, 17, 0.75);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .sbc-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #a7f3d0;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: rgba(226, 242, 235, 0.82);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-download {
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: #fde68a;
+    }
+
+    .btn-download:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-theme {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .btn-theme:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-report-top {
+      background: #10b981;
+      border: 1px solid #6ee7b7;
+      color: #042416;
+    }
+
+    .btn-report-top:hover {
+      background: #34d399;
+    }
+
+    /* Quick Scenarios Strip */
+    .scenarios-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      scrollbar-width: none;
+    }
+
+    .scenarios-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scenarios-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+
+    .scenario-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      transition: all 0.2s ease;
+    }
+
+    .scenario-chip.active,
+    .scenario-chip:hover {
+      background: rgba(212, 175, 55, 0.24);
+      border-color: #d4af37;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. MAIN LAYOUT GRID & CARDS
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 20px;
+      margin-top: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--saudi-green);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .card-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .tag-gold {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--saudi-gold-soft);
+      color: var(--saudi-gold);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       5. FORM CONTROLS (THUMB-FRIENDLY ONE-HANDED UX)
+       ========================================================================== */
+    .field-block {
+      margin-bottom: 18px;
+    }
+
+    .field-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .field-en {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .seg-group {
+      display: grid;
+      gap: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 5px;
+    }
+
+    .seg-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 480px) {
+      .seg-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .seg-btn {
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--saudi-green);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--saudi-emerald-glow);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .mini-seg {
+      display: inline-flex;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mini-seg .seg-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+    }
+
+    /* Stepper Input Row */
+    .stepper-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 54px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .step-btn {
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .input-well {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      height: 52px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-well:focus-within {
+      border-color: var(--saudi-emerald);
+      box-shadow: 0 0 0 3px var(--saudi-emerald-glow);
+    }
+
+    .input-well input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .input-well select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.94rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .unit-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--saudi-gold-soft);
+      color: var(--saudi-gold);
+      flex-shrink: 0;
+    }
+
+    /* Power Factor Slider */
+    .pf-pill {
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--saudi-green);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      outline: none;
+      margin: 6px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--saudi-emerald);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--saudi-emerald);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* Two-column grid inside Card 2 */
+    .inputs-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .inputs-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 560px) {
+      .span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .mini-quick-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--bg-pill);
+      color: var(--text-primary);
+    }
+
+    .mini-quick-btn:hover {
+      background: var(--saudi-green);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. RESULTS PANEL & RADIAL GAUGE
+       ========================================================================== */
+    .sticky-card {
+      position: sticky;
+      top: 16px;
+    }
+
+    .gauge-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 16px;
+    }
+
+    .gauge-box {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-arc {
+      transition: stroke-dashoffset 0.4s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .gauge-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .gauge-caption {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .gauge-badge {
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .status-banner {
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .is-ok {
+      background: var(--status-ok-bg);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--status-ok);
+    }
+
+    .is-warn {
+      background: var(--status-warn-bg);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--status-warn);
+    }
+
+    .is-bad {
+      background: var(--status-bad-bg);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--status-bad);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric-card {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .metric-name {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .metric-num {
+      font-size: 1.16rem;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .metric-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .rec-panel {
+      background: var(--saudi-gold-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .rec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--saudi-gold);
+      margin-bottom: 4px;
+    }
+
+    .rec-main {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .rec-detail {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--saudi-green);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      box-shadow: 0 8px 20px var(--saudi-emerald-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      background: #008240;
+    }
+
+    .primary-cta:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       7. FIELD APPROVAL REPORT MODAL & PRINT STYLES
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 10, 14, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .report-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 700px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      border-top: 8px solid #006c35;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .rep-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #006c35;
+    }
+
+    .rep-logo {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #05381e;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 1.5px solid #d4af37;
+    }
+
+    .rep-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .rep-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rep-meta-grid label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .rep-meta-grid input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .rep-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    .rep-table th,
+    .rep-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 10px;
+      text-align: right;
+    }
+
+    .rep-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      width: 24%;
+    }
+
+    .rep-table td {
+      font-weight: 700;
+      color: #0f172a;
+      width: 26%;
+    }
+
+    .rep-stamp {
+      border-radius: 12px;
+      padding: 14px;
+      border: 2px solid #006c35;
+      background: #ecfdf5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .rep-stamp.rejected {
+      border-color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .rep-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .rep-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #052e1a;
+      color: #ffffff;
+      border: 1px solid #10b981;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #reportModal,
+      #reportModal * {
+        visibility: visible;
+      }
+      #reportModal {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .report-sheet {
+        box-shadow: none !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER: SAUDI VISION 2030 & SBC 401 IDENTITY
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand-group">
+            <div class="emblem-box" aria-hidden="true">
+              <!-- Inline SVG Saudi Palm & Crossed Swords Emblem -->
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                <path d="M32 17V36" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M32 19C26 14 19 15 15 19" stroke="#d4af37" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M32 19C38 14 45 15 49 19" stroke="#d4af37" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M32 17C27 10 21 10 18 12" stroke="#d4af37" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M32 17C37 10 43 10 46 12" stroke="#d4af37" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M32 21C26 19 21 21 18 25" stroke="#d4af37" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M32 21C38 19 43 21 46 25" stroke="#d4af37" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M16 48C24 44 37 39 48 33" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M48 48C40 44 27 39 16 33" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M14 45L19 50" stroke="#d4af37" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M50 45L45 50" stroke="#d4af37" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title-row">
+                <h1 class="brand-title">مدقق الكابلات وهبوط الجهد الميداني</h1>
+                <span class="sbc-pill">SBC 401 &amp; IEC — كود البناء السعودي</span>
+              </div>
+              <p class="brand-sub">On-Site Cable &amp; Voltage Drop Verifier • أداة التحقق الهندسي السريع (رؤية 2030)</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="action-btn btn-download" onclick="downloadIndexHtml()">
+              <span>⬇️</span>
+              <span>تنزيل الملف index.html</span>
+            </button>
+            <button type="button" class="action-btn btn-theme" onclick="toggleTheme()">
+              <span id="themeIcon">☀️</span>
+              <span id="themeText">الوضع النهاري</span>
+            </button>
+            <button type="button" class="action-btn btn-report-top" onclick="openReport()">
+              <span>📋</span>
+              <span>تقرير اعتماد ميداني</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ready Scenarios -->
+        <div class="scenarios-strip">
+          <span class="scenarios-label">سيناريوهات موقع جاهزة:</span>
+          <button type="button" class="scenario-chip active" onclick="loadScenario('pump', this)">
+            1. مضخة مياه (مسار طويل 75م - حد 5%)
+          </button>
+          <button type="button" class="scenario-chip" onclick="loadScenario('lighting', this)">
+            2. لوحة إنارة خارجية (أحادي 230V - حد 3%)
+          </button>
+          <button type="button" class="scenario-chip" onclick="loadScenario('hvac', this)">
+            3. وحدة تكييف مركزي (حرارة 50°C)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE
+       ======================================================================== -->
+  <main class="container">
+    <div class="main-grid">
+      
+      <!-- LEFT COLUMN: INPUT CARDS 1 & 2 -->
+      <div class="stack-col">
+        
+        <!-- CARD 1: SYSTEM & ELECTRICAL LOAD -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <span class="step-badge">1</span>
+              <div>
+                <h2 class="card-title">بيانات النظام والحمل الكهربائي</h2>
+                <div class="card-subtitle">System &amp; Electrical Load</div>
+              </div>
+            </div>
+            <span class="tag-gold">استخدام بيد واحدة</span>
+          </div>
+
+          <!-- Phase System -->
+          <div class="field-block">
+            <div class="field-label-row">
+              <span class="field-label">نظام التغذية <span class="field-en">(Phase System)</span></span>
+            </div>
+            <div class="seg-group seg-2">
+              <button type="button" id="btnPhase1" class="seg-btn" onclick="setPhase(1)">أحادي الطور (1-Ph)</button>
+              <button type="button" id="btnPhase3" class="seg-btn active" onclick="setPhase(3)">ثلاثي الطور (3-Ph)</button>
+            </div>
+          </div>
+
+          <!-- Nominal Voltage -->
+          <div class="field-block">
+            <div class="field-label-row">
+              <span class="field-label">الجهد الاسمي <span class="field-en">(Nominal Voltage)</span></span>
+            </div>
+            <div class="seg-group seg-4" id="voltageGroup">
+              <button type="button" class="seg-btn" onclick="setVoltage(220, this)">220V</button>
+              <button type="button" class="seg-btn" onclick="setVoltage(230, this)">230V</button>
+              <button type="button" class="seg-btn" onclick="setVoltage(380, this)">380V</button>
+              <button type="button" class="seg-btn active" onclick="setVoltage(400, this)">400V</button>
+            </div>
+          </div>
+
+          <!-- Load Value (kW / A Smart Toggle + Stepper) -->
+          <div class="field-block">
+            <div class="field-label-row">
+              <label for="loadInput" class="field-label">قيمة الحمل الكهربائي</label>
+              <div class="mini-seg">
+                <button type="button" id="btnModeKw" class="seg-btn active" onclick="setLoadUnit('kw')">القدرة (kW)</button>
+                <button type="button" id="btnModeAmp" class="seg-btn" onclick="setLoadUnit('amp')">التيار (A)</button>
+              </div>
+            </div>
+
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepLoad(1)" aria-label="زيادة الحمل">+</button>
+              <div class="input-well">
+                <input id="loadInput" type="number" inputmode="decimal" min="0.1" step="0.5" value="22" oninput="recalculate()" />
+                <span id="loadUnitTag" class="unit-chip">kW</span>
+              </div>
+              <button type="button" class="step-btn" onclick="stepLoad(-1)" aria-label="إنقاص الحمل">−</button>
+            </div>
+          </div>
+
+          <!-- Power Factor Slider -->
+          <div class="field-block">
+            <div class="field-label-row">
+              <label for="pfSlider" class="field-label">معامل القدرة <span class="field-en">(cos φ)</span></label>
+              <span id="pfBadge" class="pf-pill">0.85</span>
+            </div>
+            <input id="pfSlider" type="range" min="0.60" max="1.00" step="0.01" value="0.85" oninput="recalculate()" />
+            <div class="slider-labels">
+              <span>0.60 (Motor Start)</span>
+              <span>0.85 (Standard)</span>
+              <span>1.00 (Resistive)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2: CABLE PATH & CONDUCTOR SPECIFICATION -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <span class="step-badge">2</span>
+              <div>
+                <h2 class="card-title">مسار الكابل ومواصفات الموصل</h2>
+                <div class="card-subtitle">Cable Run &amp; Conductor Specification (SBC 401 / IEC 60364-5-52)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inputs-grid-2">
+            <!-- Cable Run Length -->
+            <div>
+              <div class="field-label-row">
+                <label for="lengthInput" class="field-label">طول المسار الفعلي <span class="field-en">(m)</span></label>
+              </div>
+              <div class="input-well">
+                <button type="button" class="mini-quick-btn" onclick="stepLength(-5)">−5</button>
+                <input id="lengthInput" type="number" inputmode="numeric" min="1" step="1" value="75" oninput="recalculate()" />
+                <span class="unit-chip">م</span>
+                <button type="button" class="mini-quick-btn" onclick="stepLength(5)">+5</button>
+              </div>
+            </div>
+
+            <!-- Max Allowable Voltage Drop -->
+            <div>
+              <div class="field-label-row">
+                <label for="maxVdInput" class="field-label">الحد الأقصى للهبوط <span class="field-en">(%)</span></label>
+              </div>
+              <div class="input-well">
+                <input id="maxVdInput" type="number" inputmode="decimal" min="0.5" max="15" step="0.5" value="5" oninput="recalculate()" />
+                <button type="button" class="mini-quick-btn" onclick="setMaxVd(3)" title="حد دوائر الإنارة">3%</button>
+                <button type="button" class="mini-quick-btn" onclick="setMaxVd(5)" title="حد الأحمال العامة">5%</button>
+              </div>
+            </div>
+
+            <!-- Cable Size -->
+            <div>
+              <div class="field-label-row">
+                <label for="sizeSelect" class="field-label">المقطع المختار <span class="field-en">(mm²)</span></label>
+              </div>
+              <div class="input-well">
+                <select id="sizeSelect" onchange="recalculate()">
+                  <option value="1.5">1.5 mm²</option>
+                  <option value="2.5">2.5 mm²</option>
+                  <option value="4">4 mm²</option>
+                  <option value="6">6 mm²</option>
+                  <option value="10" selected>10 mm²</option>
+                  <option value="16">16 mm²</option>
+                  <option value="25">25 mm²</option>
+                  <option value="35">35 mm²</option>
+                  <option value="50">50 mm²</option>
+                  <option value="70">70 mm²</option>
+                  <option value="95">95 mm²</option>
+                  <option value="120">120 mm²</option>
+                  <option value="150">150 mm²</option>
+                  <option value="185">185 mm²</option>
+                  <option value="240">240 mm²</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conductor Material -->
+            <div>
+              <div class="field-label-row">
+                <label for="materialSelect" class="field-label">مادة الموصل <span class="field-en">(Material)</span></label>
+              </div>
+              <div class="input-well">
+                <select id="materialSelect" onchange="recalculate()">
+                  <option value="cu" selected>نحاس (Copper - Cu)</option>
+                  <option value="al">ألمنيوم (Aluminum - Al)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ambient Temperature Derating -->
+            <div class="span-2">
+              <div class="field-label-row">
+                <label for="tempSelect" class="field-label">درجة الحرارة المحيطة في الموقع <span class="field-en">(SBC 401 Ambient Derating)</span></label>
+              </div>
+              <div class="input-well">
+                <select id="tempSelect" onchange="recalculate()">
+                  <option value="30">30°C — تمديد داخلي قياسي / مكيف (Kt = 1.00)</option>
+                  <option value="35">35°C — تمديد أرضي أو مظلل معتدل (Kt = 0.96)</option>
+                  <option value="40">40°C — أجواء دافئة / غرف كهرباء غير مكيفة (Kt = 0.91)</option>
+                  <option value="45">45°C — أجواء حارة في المملكة (Kt = 0.87)</option>
+                  <option value="50" selected>50°C — ذروة الصيف في المملكة / خارجي (Kt = 0.82)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: CARD 3 VERIFICATION & COMPLIANCE -->
+      <div>
+        <section class="card sticky-card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <span class="step-badge">3</span>
+              <div>
+                <h2 class="card-title">نتائج التحقق والاعتماد</h2>
+                <div class="card-subtitle">Verification &amp; Compliance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular SVG Gauge -->
+          <div class="gauge-wrapper">
+            <div class="gauge-box">
+              <svg class="gauge-svg" viewBox="0 0 180 180">
+                <circle cx="90" cy="90" r="74" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="13" />
+                <circle
+                  id="gaugeArc"
+                  class="gauge-arc"
+                  cx="90"
+                  cy="90"
+                  r="74"
+                  fill="none"
+                  stroke="#10b981"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                  stroke-dasharray="464.96"
+                  stroke-dashoffset="240"
+                />
+              </svg>
+              <div class="gauge-center">
+                <div id="gaugePctText" class="gauge-value">2.40%</div>
+                <div class="gauge-caption">هبوط الجهد الفعلي</div>
+                <div id="gaugeStatusBadge" class="gauge-badge is-ok">✓ معتمد وفق SBC 401</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compliance Banner -->
+          <div id="statusBanner" class="status-banner is-ok">
+            <span id="statusIcon">✓</span>
+            <span id="statusMessage">مطابق لاشتراطات الكود السعودي SBC 401 في هبوط الجهد والسعة الأمبيرية.</span>
+          </div>
+
+          <!-- 4 Core Telemetry Cards + Ampacity Check -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-name">تيار الحمل (I)</div>
+              <div id="resCurrent" class="metric-num">37.4 A</div>
+              <div id="resAmpacitySub" class="metric-sub">سعة الكابل المصححة: 51.7 A</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-name">هبوط الجهد (ΔV)</div>
+              <div id="resVdVolt" class="metric-num">9.6 V</div>
+              <div id="resDeratingSub" class="metric-sub">معامل الحرارة Kt: 0.82</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-name">نسبة الهبوط (%)</div>
+              <div id="resVdPct" class="metric-num">2.40%</div>
+              <div id="resLimitSub" class="metric-sub">الحد المسموح: 5%</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-name">الجهد عند الحمل</div>
+              <div id="resEndVolt" class="metric-num">390.4 V</div>
+              <div id="resNominalSub" class="metric-sub">الجهد الاسمي: 400V</div>
+            </div>
+          </div>
+
+          <!-- Smart Engineering Recommendation -->
+          <div class="rec-panel">
+            <div class="rec-top">
+              <span>التوصية الهندسية الذكية (هبوط الجهد + السعة الحرارية):</span>
+            </div>
+            <div id="recHeadline" class="rec-main">10 mm² كافٍ ومطابق تماماً</div>
+            <div id="recDetails" class="rec-detail">يحقق شرط هبوط الجهد (≤ 5%) ويتحمل تيار الحمل عند حرارة 50°C.</div>
+          </div>
+
+          <!-- Official Report Trigger -->
+          <button type="button" class="primary-cta" onclick="openReport()">
+            <span>📄</span>
+            <span>إصدار تقرير الاعتماد الميداني (PDF / مشاركة)</span>
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FIELD APPROVAL REPORT MODAL
+       ======================================================================== -->
+  <div id="reportModal" class="modal-overlay" onclick="if(event.target === this) closeReport()">
+    <div class="report-sheet">
+      <div class="rep-head">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="rep-logo">SBC 401 • IEC</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: #05381e;">تقرير اعتماد ميداني — فحص الكابلات وهبوط الجهد</h3>
+            <p style="font-size: 0.76rem; color: #475569;">Field Cable &amp; Voltage Drop Verification Report • المملكة العربية السعودية</p>
+          </div>
+        </div>
+        <div style="font-size: 0.75rem; color: #334155;">
+          <strong>التاريخ / Date:</strong>
+          <div id="repDate">—</div>
+        </div>
+      </div>
+
+      <div class="rep-meta-grid">
+        <div>
+          <label for="projNameInput">اسم المشروع / الموقع (Project / Site)</label>
+          <input id="projNameInput" type="text" placeholder="مثال: محطة ضخ المياه الرئيسية — الرياض" />
+        </div>
+        <div>
+          <label for="engNameInput">المهندس الميداني / المراجع (Field Engineer)</label>
+          <input id="engNameInput" type="text" placeholder="مثال: م. لجين — مهندس كهرباء" />
+        </div>
+      </div>
+
+      <table class="rep-table">
+        <tbody>
+          <tr>
+            <th>نظام التغذية والجهد</th>
+            <td id="repSys">—</td>
+            <th>الحمل ومعامل القدرة</th>
+            <td id="repLoad">—</td>
+          </tr>
+          <tr>
+            <th>طول المسار الفعلي</th>
+            <td id="repLen">—</td>
+            <th>المقطع والمادة</th>
+            <td id="repCable">—</td>
+          </tr>
+          <tr>
+            <th>الحرارة المحيطة (Kt)</th>
+            <td id="repTemp">—</td>
+            <th>السعة الأمبيرية المصححة</th>
+            <td id="repAmpacity">—</td>
+          </tr>
+          <tr>
+            <th>تيار الحمل المحسوب</th>
+            <td id="repCurrent">—</td>
+            <th>الجهد عند الحمل</th>
+            <td id="repEndVolt">—</td>
+          </tr>
+          <tr>
+            <th>هبوط الجهد الفعلي</th>
+            <td id="repVd">—</td>
+            <th>الحد المسموح (SBC 401)</th>
+            <td id="repMaxVd">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="repStamp" class="rep-stamp">
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 800; color: #065f46;">قرار الاعتماد الهندسي (SBC 401 &amp; IEC):</div>
+          <div id="repStampTitle" style="font-size: 0.96rem; font-weight: 800; color: #022c22; margin-top: 2px;">✓ معتمد ومطابق لكافة الاشتراطات</div>
+          <div id="repStampNote" style="font-size: 0.78rem; color: #065f46; margin-top: 2px;">—</div>
+        </div>
+        <div id="repBadgeBox" style="padding: 6px 12px; border: 2px solid #006c35; border-radius: 8px; font-weight: 800; font-size: 0.76rem; color: #006c35;">
+          APPROVED • SBC 401
+        </div>
+      </div>
+
+      <div class="rep-actions no-print">
+        <button type="button" class="rep-btn" style="background: #e2e8f0; color: #0f172a;" onclick="closeReport()">إغلاق</button>
+        <button type="button" class="rep-btn" style="background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;" onclick="copyReportSummary()">📋 نسخ ملخص التقرير</button>
+        <button type="button" class="rep-btn" style="background: #006c35; color: #ffffff;" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       ENGINEERING DATA TABLES (IEC 60364-5-52 / SBC 401 XLPE 90°C REFERENCE)
+       ========================================================================== */
+    const IEC_SIZES = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+
+    // Base Current Carrying Capacity (Amps) at 30°C ambient (XLPE 90°C, 3 loaded conductors)
+    const BASE_AMPACITY_CU = {
+      1.5: 23, 2.5: 31, 4: 42, 6: 54, 10: 75, 16: 100, 25: 133, 35: 164,
+      50: 198, 70: 253, 95: 306, 120: 354, 150: 407, 185: 464, 240: 546
+    };
+
+    const BASE_AMPACITY_AL = {
+      1.5: 18, 2.5: 24, 4: 32, 6: 42, 10: 58, 16: 77, 25: 103, 35: 127,
+      50: 154, 70: 196, 95: 238, 120: 276, 150: 317, 185: 362, 240: 426
+    };
+
+    // SBC 401 / IEC 60364-5-52 Ambient Temperature Derating Factors (XLPE 90°C)
+    const TEMP_DERATING = {
+      30: 1.00,
+      35: 0.96,
+      40: 0.91,
+      45: 0.87,
+      50: 0.82
+    };
+
+    const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 74; // 464.96
+
+    const state = {
+      phase: 3,
+      voltage: 400,
+      loadUnit: 'kw',
+      lastSummaryText: ''
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+      document.getElementById('themeText').textContent = next === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    function downloadIndexHtml() {
+      try {
+        const cleanDoc = document.documentElement.cloneNode(true);
+        const modal = cleanDoc.querySelector('#reportModal');
+        if (modal) modal.classList.remove('open');
+        const toast = cleanDoc.querySelector('#toast');
+        if (toast) toast.classList.remove('show');
+
+        const htmlString = '<!DOCTYPE html>\n' + cleanDoc.outerHTML;
+        const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), htmlString], {
+          type: 'text/html;charset=utf-8'
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast('تم بدء تنزيل ملف index.html بنجاح');
+      } catch (e) {
+        showToast('تعذر التنزيل التلقائي — استخدم قائمة المشاركة في المتصفح');
+      }
+    }
+
+    function setPhase(ph) {
+      state.phase = ph;
+      document.getElementById('btnPhase1').classList.toggle('active', ph === 1);
+      document.getElementById('btnPhase3').classList.toggle('active', ph === 3);
+      recalculate();
+    }
+
+    function setVoltage(v, btn) {
+      state.voltage = v;
+      document.querySelectorAll('#voltageGroup .seg-btn').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        document.querySelectorAll('#voltageGroup .seg-btn').forEach(b => {
+          if (parseInt(b.textContent, 10) === v) b.classList.add('active');
+        });
+      }
+      recalculate();
+    }
+
+    function setLoadUnit(unit) {
+      if (unit === state.loadUnit) return;
+      const val = parseFloat(document.getElementById('loadInput').value) || 0;
+      const pf = parseFloat(document.getElementById('pfSlider').value) || 0.85;
+      const mult = state.phase === 3 ? Math.sqrt(3) : 1;
+
+      if (unit === 'amp') {
+        const amps = (val * 1000) / (mult * state.voltage * pf);
+        document.getElementById('loadInput').value = amps.toFixed(1);
+      } else {
+        const kw = (val * mult * state.voltage * pf) / 1000;
+        document.getElementById('loadInput').value = kw.toFixed(1);
+      }
+
+      state.loadUnit = unit;
+      document.getElementById('btnModeKw').classList.toggle('active', unit === 'kw');
+      document.getElementById('btnModeAmp').classList.toggle('active', unit === 'amp');
+      document.getElementById('loadUnitTag').textContent = unit === 'kw' ? 'kW' : 'A';
+      recalculate();
+    }
+
+    function stepLoad(delta) {
+      const inp = document.getElementById('loadInput');
+      const cur = parseFloat(inp.value) || 0;
+      inp.value = Number(Math.max(0.5, cur + delta).toFixed(1));
+      recalculate();
+    }
+
+    function stepLength(delta) {
+      const inp = document.getElementById('lengthInput');
+      const cur = parseFloat(inp.value) || 0;
+      inp.value = Math.max(1, Math.round(cur + delta));
+      recalculate();
+    }
+
+    function setMaxVd(val) {
+      document.getElementById('maxVdInput').value = val;
+      recalculate();
+    }
+
+    function loadScenario(key, chip) {
+      document.querySelectorAll('.scenario-chip').forEach(c => c.classList.remove('active'));
+      if (chip) chip.classList.add('active');
+
+      state.loadUnit = 'kw';
+      document.getElementById('btnModeKw').classList.add('active');
+      document.getElementById('btnModeAmp').classList.remove('active');
+      document.getElementById('loadUnitTag').textContent = 'kW';
+
+      if (key === 'pump') {
+        setPhase(3);
+        setVoltage(400);
+        document.getElementById('loadInput').value = 22;
+        document.getElementById('pfSlider').value = 0.85;
+        document.getElementById('lengthInput').value = 75;
+        document.getElementById('maxVdInput').value = 5;
+        document.getElementById('sizeSelect').value = '10';
+        document.getElementById('materialSelect').value = 'cu';
+        document.getElementById('tempSelect').value = '45';
+      } else if (key === 'lighting') {
+        setPhase(1);
+        setVoltage(230);
+        document.getElementById('loadInput').value = 4.2;
+        document.getElementById('pfSlider').value = 0.95;
+        document.getElementById('lengthInput').value = 45;
+        document.getElementById('maxVdInput').value = 3;
+        document.getElementById('sizeSelect').value = '4';
+        document.getElementById('materialSelect').value = 'cu';
+        document.getElementById('tempSelect').value = '40';
+      } else if (key === 'hvac') {
+        setPhase(3);
+        setVoltage(380);
+        document.getElementById('loadInput').value = 32;
+        document.getElementById('pfSlider').value = 0.82;
+        document.getElementById('lengthInput').value = 60;
+        document.getElementById('maxVdInput').value = 5;
+        document.getElementById('sizeSelect').value = '16';
+        document.getElementById('materialSelect').value = 'cu';
+        document.getElementById('tempSelect').value = '50';
+      }
+      recalculate();
+    }
+
+    function evaluateCable(currentA, lengthM, areaMm2, material, pf, voltage, phase, ambientC) {
+      // 1. Voltage drop calculation (IEC 60364 / SBC 401)
+      const rho20 = material === 'cu' ? 0.0178 : 0.0290;
+      const alpha = material === 'cu' ? 0.00393 : 0.00403;
+      const condTemp = ambientC >= 45 ? 75 : 65;
+      const rho = rho20 * (1 + alpha * (condTemp - 20));
+
+      const xPerM = areaMm2 <= 16 ? 0.000095 : 0.00008;
+      const sinPhi = Math.sqrt(Math.max(0, 1 - pf * pf));
+      const loopFactor = phase === 3 ? Math.sqrt(3) : 2;
+
+      const vdVolt = loopFactor * currentA * lengthM * ((rho / areaMm2) * pf + xPerM * sinPhi);
+      const vdPct = (vdVolt / voltage) * 100;
+
+      // 2. Derated Ampacity calculation (SBC 401 / IEC 60364-5-52)
+      const baseTable = material === 'cu' ? BASE_AMPACITY_CU : BASE_AMPACITY_AL;
+      const baseAmp = baseTable[areaMm2] || 0;
+      const kt = TEMP_DERATING[ambientC] || 0.82;
+      const deratedAmp = baseAmp * kt;
+
+      return { vdVolt, vdPct, deratedAmp, kt };
+    }
+
+    function recalculate() {
+      const pf = parseFloat(document.getElementById('pfSlider').value) || 0.85;
+      document.getElementById('pfBadge').textContent = pf.toFixed(2);
+
+      const rawLoad = Math.max(0.1, parseFloat(document.getElementById('loadInput').value) || 0);
+      const lengthM = Math.max(1, parseFloat(document.getElementById('lengthInput').value) || 1);
+      const maxVdPct = Math.max(0.5, parseFloat(document.getElementById('maxVdInput').value) || 5);
+      const areaMm2 = parseFloat(document.getElementById('sizeSelect').value) || 10;
+      const material = document.getElementById('materialSelect').value;
+      const ambientC = parseInt(document.getElementById('tempSelect').value, 10) || 50;
+      const voltage = state.voltage;
+
+      const phaseMult = state.phase === 3 ? Math.sqrt(3) : 1;
+      const currentA = state.loadUnit === 'amp'
+        ? rawLoad
+        : (rawLoad * 1000) / (phaseMult * voltage * pf);
+
+      const res = evaluateCable(currentA, lengthM, areaMm2, material, pf, voltage, state.phase, ambientC);
+      const endVolt = Math.max(0, voltage - res.vdVolt);
+
+      const vdOk = res.vdPct <= maxVdPct;
+      const ampOk = currentA <= res.deratedAmp;
+      const bothOk = vdOk && ampOk;
+
+      // Update Metric Cards
+      document.getElementById('resCurrent').textContent = `${currentA.toFixed(1)} A`;
+      document.getElementById('resAmpacitySub').textContent = `سعة الكابل المصححة: ${res.deratedAmp.toFixed(1)} A`;
+      document.getElementById('resVdVolt').textContent = `${res.vdVolt.toFixed(1)} V`;
+      document.getElementById('resDeratingSub').textContent = `معامل الحرارة Kt: ${res.kt.toFixed(2)} (${ambientC}°C)`;
+      document.getElementById('resVdPct').textContent = `${res.vdPct.toFixed(2)}%`;
+      document.getElementById('resLimitSub').textContent = `الحد المسموح: ${maxVdPct}%`;
+      document.getElementById('resEndVolt').textContent = `${endVolt.toFixed(1)} V`;
+      document.getElementById('resNominalSub').textContent = `الجهد الاسمي: ${voltage}V`;
+
+      // Update Radial SVG Gauge
+      const arc = document.getElementById('gaugeArc');
+      const ratio = Math.min(1, res.vdPct / (maxVdPct * 1.35));
+      arc.style.strokeDashoffset = (GAUGE_CIRCUMFERENCE * (1 - ratio)).toFixed(1);
+      document.getElementById('gaugePctText').textContent = `${res.vdPct.toFixed(2)}%`;
+
+      const gaugeBadge = document.getElementById('gaugeStatusBadge');
+      const banner = document.getElementById('statusBanner');
+      const icon = document.getElementById('statusIcon');
+      const msg = document.getElementById('statusMessage');
+
+      gaugeBadge.className = 'gauge-badge';
+      banner.className = 'status-banner';
+
+      if (bothOk && res.vdPct <= maxVdPct * 0.85 && currentA <= res.deratedAmp * 0.9) {
+        arc.setAttribute('stroke', '#10b981');
+        gaugeBadge.classList.add('is-ok');
+        gaugeBadge.textContent = '✓ معتمد وفق SBC 401';
+        banner.classList.add('is-ok');
+        icon.textContent = '✓';
+        msg.textContent = `مطابق لاشتراطات SBC 401: هبوط الجهد (${res.vdPct.toFixed(2)}%) ضمن الحد (${maxVdPct}%) والسعة الحرارية كافية.`;
+      } else if (bothOk) {
+        arc.setAttribute('stroke', '#f59e0b');
+        gaugeBadge.classList.add('is-warn');
+        gaugeBadge.textContent = '✓ مطابق (هامش ضيق)';
+        banner.classList.add('is-warn');
+        icon.textContent = '!';
+        msg.textContent = `مقبول ضمن الحد (${res.vdPct.toFixed(2)}% من ${maxVdPct}%)، لكن الكابل يعمل قريباً من حده الأقصى عند ${ambientC}°C.`;
+      } else {
+        arc.setAttribute('stroke', '#ef4444');
+        gaugeBadge.classList.add('is-bad');
+        gaugeBadge.textContent = '⚠ غير مطابق — مرفوض';
+        banner.classList.add('is-bad');
+        icon.textContent = '⚠';
+        if (!vdOk && !ampOk) {
+          msg.textContent = `مرفوض: تجاوز في هبوط الجهد (${res.vdPct.toFixed(2)}% > ${maxVdPct}%) وتيار الحمل (${currentA.toFixed(1)}A) يتعدى السعة المصححة (${res.deratedAmp.toFixed(1)}A).`;
+        } else if (!vdOk) {
+          msg.textContent = `مرفوض: نسبة هبوط الجهد (${res.vdPct.toFixed(2)}%) تتجاوز الحد المسموح (${maxVdPct}%).`;
+        } else {
+          msg.textContent = `مرفوض حرارياً: تيار الحمل (${currentA.toFixed(1)}A) يتجاوز السعة المصححة للكابل (${res.deratedAmp.toFixed(1)}A) عند ${ambientC}°C.`;
+        }
+      }
+
+      // Smart Minimum IEC Size Finder (Satisfying BOTH Voltage Drop & Thermal Ampacity)
+      const bestSize = IEC_SIZES.find(sz => {
+        const check = evaluateCable(currentA, lengthM, sz, material, pf, voltage, state.phase, ambientC);
+        return check.vdPct <= maxVdPct && currentA <= check.deratedAmp;
+      });
+
+      const recHeadline = document.getElementById('recHeadline');
+      const recDetails = document.getElementById('recDetails');
+
+      if (bestSize && bestSize <= areaMm2) {
+        recHeadline.textContent = `${areaMm2} mm² كافٍ ومطابق تماماً`;
+        recDetails.textContent = `أصغر مقطع قياسي يحقق الشرطين معاً هو ${bestSize} mm² (سعة ${res.deratedAmp.toFixed(1)}A عند ${ambientC}°C).`;
+      } else if (bestSize) {
+        recHeadline.textContent = `ارفع المقطع إلى ${bestSize} mm² على الأقل`;
+        recDetails.textContent = `مقطع ${bestSize} mm² يحقق هبوط جهد ≤ ${maxVdPct}% ويتحمل تيار ${currentA.toFixed(1)}A عند ${ambientC}°C.`;
+      } else {
+        recHeadline.textContent = `يتطلب كابلات متوازية (Parallel Runs)`;
+        recDetails.textContent = `الأحمال أو المسافة تتجاوز قدرة كابل مفرد حتى 240 mm² — يُنصح بتقسيم الدائرة.`;
+      }
+
+      // Sync Report Fields
+      const loadDesc = state.loadUnit === 'kw'
+        ? `${rawLoad} kW (${currentA.toFixed(1)} A) • cos φ = ${pf.toFixed(2)}`
+        : `${currentA.toFixed(1)} A • cos φ = ${pf.toFixed(2)}`;
+
+      document.getElementById('repSys').textContent = `${state.phase === 3 ? 'ثلاثي الطور (3-Ph)' : 'أحادي الطور (1-Ph)'} • ${voltage}V`;
+      document.getElementById('repLoad').textContent = loadDesc;
+      document.getElementById('repLen').textContent = `${lengthM} متر`;
+      document.getElementById('repCable').textContent = `${areaMm2} mm² • ${material === 'cu' ? 'نحاس (Cu)' : 'ألمنيوم (Al)'}`;
+      document.getElementById('repTemp').textContent = `${ambientC}°C (Kt = ${res.kt.toFixed(2)})`;
+      document.getElementById('repAmpacity').textContent = `${res.deratedAmp.toFixed(1)} A`;
+      document.getElementById('repCurrent').textContent = `${currentA.toFixed(1)} A`;
+      document.getElementById('repEndVolt').textContent = `${endVolt.toFixed(1)} V`;
+      document.getElementById('repVd').textContent = `${res.vdVolt.toFixed(1)} V (${res.vdPct.toFixed(2)}%)`;
+      document.getElementById('repMaxVd').textContent = `${maxVdPct}%`;
+
+      const stamp = document.getElementById('repStamp');
+      const stampTitle = document.getElementById('repStampTitle');
+      const stampNote = document.getElementById('repStampNote');
+      const badgeBox = document.getElementById('repBadgeBox');
+
+      if (bothOk) {
+        stamp.classList.remove('rejected');
+        stampTitle.style.color = '#022c22';
+        stampTitle.textContent = '✓ معتمد ومطابق لكود البناء السعودي (SBC 401 & IEC)';
+        stampNote.style.color = '#065f46';
+        stampNote.textContent = `المقطع المختار (${areaMm2} mm²) يحقق شرط هبوط الجهد والسعة الحرارية بنجاح.`;
+        badgeBox.style.borderColor = '#006c35';
+        badgeBox.style.color = '#006c35';
+        badgeBox.textContent = 'APPROVED • SBC 401';
+      } else {
+        stamp.classList.add('rejected');
+        stampTitle.style.color = '#7f1d1d';
+        stampTitle.textContent = '⚠ غير مطابق — يتطلب تعديل مقطع الكابل';
+        stampNote.style.color = '#991b1b';
+        stampNote.textContent = bestSize
+          ? `التوصية الهندسية: اعتماد مقطع ${bestSize} mm² بدلاً من ${areaMm2} mm².`
+          : 'التوصية الهندسية: استخدام كابلات متوازية أو إعادة توزيع الحمل.';
+        badgeBox.style.borderColor = '#b91c1c';
+        badgeBox.style.color = '#b91c1c';
+        badgeBox.textContent = 'REVISION REQUIRED';
+      }
+
+      state.lastSummaryText = [
+        `📋 تقرير فحص الكابلات وهبوط الجهد (SBC 401 & IEC)`,
+        `• النظام: ${state.phase === 3 ? '3-Ph' : '1-Ph'} | الجهد: ${voltage}V`,
+        `• الحمل: ${loadDesc} | التيار: ${currentA.toFixed(1)} A`,
+        `• الكابل: ${areaMm2} mm² (${material === 'cu' ? 'Cu' : 'Al'}) | الطول: ${lengthM}م | الحرارة: ${ambientC}°C`,
+        `• هبوط الجهد: ${res.vdVolt.toFixed(1)}V (${res.vdPct.toFixed(2)}%) من الحد ${maxVdPct}%`,
+        `• السعة المصححة: ${res.deratedAmp.toFixed(1)} A`,
+        `• الحالة: ${bothOk ? 'معتمد ومطابق (SBC 401)' : 'غير مطابق — يوصى بمقطع ' + (bestSize ? bestSize + ' mm²' : 'أكبر')}`
+      ].join('\n');
+    }
+
+    function openReport() {
+      document.getElementById('repDate').textContent = new Date().toLocaleString('ar-SA', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+      document.getElementById('reportModal').classList.add('open');
+    }
+
+    function closeReport() {
+      document.getElementById('reportModal').classList.remove('open');
+    }
+
+    function copyReportSummary() {
+      const proj = document.getElementById('projNameInput').value.trim();
+      const eng = document.getElementById('engNameInput').value.trim();
+      const headerLines = [];
+      if (proj) headerLines.push(`• المشروع: ${proj}`);
+      if (eng) headerLines.push(`• المهندس: ${eng}`);
+
+      const fullText = headerLines.length
+        ? `${state.lastSummaryText}\n${headerLines.join('\n')}`
+        : state.lastSummaryText;
+
+      const ta = document.createElement('textarea');
+      ta.value = fullText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ملخص التقرير — جاهز للصق في واتساب أو الإيميل');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener('DOMContentLoaded', recalculate);
+  </script>
+</body>
+</html>
